@@ -1,0 +1,34 @@
+{
+  "name": "Orange",  
+  "description": "**AI-generated image** of an orange and its characteristics.\n\n**Note:** The characteristic values of this asset are neither accurate nor based on any scientific studies.\n\n",
+  "media": [
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/orange.png"
+    }
+  ],
+  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/orange.png",
+  "attributes": {
+    "Sweetness": {
+      "value": "60"
+    },
+    "Bitterness": {
+      "value": "20"
+    },
+    "Saltiness": {
+      "value": "0"
+    },
+    "Sourness": {
+      "value": "60"
+    },
+    "Crunchiness": {
+      "value": "40"
+    },
+    "Juiciness": {
+      "value": "80"
+    },
+    "Ripeness": {
+      "value": "85"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Strawberry",  
+  "description": "**AI-generated image** of strawberries and its characteristics.\n\n**Note:** The characteristic values of this asset are neither accurate nor based on any scientific studies.\n\n",
+  "media": [
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/strawberry.png"
+    }
+  ],
+  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/strawberry.png",
+  "attributes": {
+    "Sweetness": {
+      "value": "75"
+    },
+    "Bitterness": {
+      "value": "5"
+    },
+    "Saltiness": {
+      "value": "0"
+    },
+    "Sourness": {
+      "value": "25"
+    },
+    "Crunchiness": {
+      "value": "30"
+    },
+    "Juiciness": {
+      "value": "70"
+    },
+    "Ripeness": {
+      "value": "90"
+    }
+  }
+}
