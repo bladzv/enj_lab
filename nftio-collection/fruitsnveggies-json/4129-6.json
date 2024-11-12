@@ -1,0 +1,34 @@
+{
+  "name": "Cucumber",  
+  "description": "**AI-generated image** of cucumbers and its characteristics.\n\n**Note:** The characteristic values of this asset are neither accurate nor based on any scientific studies.\n\n",
+  "media": [
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/cucumber.png"
+    }
+  ],
+  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/cucumber.png",
+  "attributes": {
+    "Sweetness": {
+      "value": "10"
+    },
+    "Bitterness": {
+      "value": "0"
+    },
+    "Saltiness": {
+      "value": "10"
+    },
+    "Sourness": {
+      "value": "5"
+    },
+    "Crunchiness": {
+      "value": "80"
+    },
+    "Juiciness": {
+      "value": "95"
+    },
+    "Ripeness": {
+      "value": "70"
+    }
+  }
+}

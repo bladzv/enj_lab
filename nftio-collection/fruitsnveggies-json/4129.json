@@ -1,0 +1,15 @@
+{
+  "name": "Fruits-n-Veggies",  
+  "description": "Collection of **AI-generated images** of fruits and vegetables, and its characteristics.\n\nThis collection was created to demonstrate the dynamic hosting of metadata for NFT.io collections via an IPFS node.\n\n**Note:** The characteristic values of each asset are neither accurate nor based on any scientific studies.\n\n",
+  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/fruitsnveggies-logo.png",
+  "media": [
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/fruitsnveggies-logo.png"
+    },
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/fruitsnveggies-banner.png"
+    }
+  ]
+}

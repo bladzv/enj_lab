@@ -1,0 +1,11 @@
+{
+  "name": "Super Animals",
+  "description": "Collection of AI-generated images of cute animals wearing superhero costumes.",
+  "media": [
+    {
+      "url": "ipfs://QmTrEiVxyUotW7AAEMBDYQF7ifMm6xkE4MQXQxLHRbiid4/super-animals-logo.png",
+      "type": "image/jpeg"
+    }
+  ],
+  "fallback_image": "ipfs://QmTrEiVxyUotW7AAEMBDYQF7ifMm6xkE4MQXQxLHRbiid4/super-animals-logo.png"
+}

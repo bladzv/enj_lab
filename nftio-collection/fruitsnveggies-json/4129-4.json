@@ -1,0 +1,34 @@
+{
+  "name": "Pineapple",  
+  "description": "**AI-generated image** of a pineapple and its characteristics.\n\n**Note:** The characteristic values of this asset are neither accurate nor based on any scientific studies.\n\n",
+  "media": [
+    {
+      "type": "image/png",
+      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/pineapple.png"
+    }
+  ],
+  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/pineapple.png",
+  "attributes": {
+    "Sweetness": {
+      "value": "85"
+    },
+    "Bitterness": {
+      "value": "15"
+    },
+    "Saltiness": {
+      "value": "0"
+    },
+    "Sourness": {
+      "value": "60"
+    },
+    "Crunchiness": {
+      "value": "60"
+    },
+    "Juiciness": {
+      "value": "90"
+    },
+    "Ripeness": {
+      "value": "75"
+    }
+  }
+}
