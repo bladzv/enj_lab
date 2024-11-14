@@ -1,27 +1,13 @@
 import requests
 
-#List of dictionaries (not ready for GraphQL mutation)
-"""
-def generate_batch_transfer_mutation(collection_id, account, signing_account, token_count):
-    # Create the recipients list
-    recipients = [
-        {
-            "account": account,
-            "simpleParams": {
-                "tokenId": {"integer": str(i)},
-                "amount": "1"
-            }
-        }
-        for i in range(1, token_count + 1)
-    ]
-"""
+first_id = 1
+last_id = 200
 
-#Single string of recipients (ready for GraphQL mutation)
+# Function to generate a single string of recipients in JSON format
 def generate_batch_transfer_mutation(collection_id, account, signing_account, token_count):
-    # Create the recipients list as a string with unquoted keys
     recipients = ', '.join([
         f"{{account: \"{account}\", simpleParams: {{tokenId: {{integer: \"{i}\"}}, amount: \"1\"}}}}"
-        for i in range(31, token_count + 1)
+        for i in range(first_id, last_id + 1)
     ])
 
     # Construct the mutation string
@@ -44,43 +30,25 @@ def generate_batch_transfer_mutation(collection_id, account, signing_account, to
     return mutation
 
 # Parameters
-collection_id = "93095"
+collection_id = "<COLLECTION_ID>"
 account = "<RECIPIENT_ADDRESS>"
 signing_account = "<SIGNING_ADDRESS>"
-token_count = 200
 
 # Generate the mutation
-query = generate_batch_transfer_mutation(collection_id, account, signing_account, token_count)
-
-#Production
-"""
-variables = {
-'recipient': '<RECIPIENT_ADDRESS>',
-'collectionId': 4127,
-'integer': i,
-}
-
-platform_token = "<PLATFORM_TOKEN>"
-
-response = requests.post('https://platform.enjin.io/graphql/',
-    json={'query': query, 'variables': variables},
-    headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-print(response.json())
-"""
-
-#-----------------------------------------------------------------------------------
-# Canary 
+query = generate_batch_transfer_mutation(collection_id, account, signing_account, last_id)
 
 try:
     platform_token = "<PLATFORM_TOKEN>"
-
+    # Production
+    # response = requests.post('https://platform.enjin.io/graphql/',
+    
+    # Canary
     response = requests.post('https://platform.canary.enjin.io/graphql',
         json={'query': query},
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
-
     print(response.json())
+
 except:
     print(query)
 

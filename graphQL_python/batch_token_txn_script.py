@@ -1,6 +1,11 @@
 import requests
 
-for i in range(1,201):
+first_id = 1
+last_id = 200
+
+# Creates or burns tokens based on `first_id` and `last_id` of token IDs
+for i in range(first_id, last_id + 1):
+    # Create Token
     print(f"Creating Token #{i}: ")
     query = '''
         mutation MyMutation($collectionId: BigInt!, $integer: BigInt) {
@@ -17,6 +22,7 @@ for i in range(1,201):
         }
     '''
 
+    # Burn Token
     """
     print(f"Burning Token #{i}: ")
     query = '''
@@ -31,33 +37,17 @@ for i in range(1,201):
     '''
     """
 
-    #Production
-    """
     variables = {
-    'recipient': '<RECIPIENT_ADDRESS>',
-    'collectionId': 4127,
+    'collectionId': 1234,
     'integer': i,
     }
 
     platform_token = "<PLATFORM_TOKEN>"
 
-    response = requests.post('https://platform.enjin.io/graphql/',
-        json={'query': query, 'variables': variables},
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-    )
-    print(response.json())
-    """
-    
-    #-----------------------------------------------------------------------------------
+    # Production
+    #response = requests.post('https://platform.enjin.io/graphql/',
+
     # Canary
-
-    variables = {
-    'collectionId': 93095,
-    'integer': i,
-    }
-
-    platform_token = "<PLATFORM_TOKEN>"
-
     response = requests.post('https://platform.canary.enjin.io/graphql',
         json={'query': query, 'variables': variables},
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}

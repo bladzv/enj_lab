@@ -41,7 +41,7 @@ query = '''
 
 variables = {
   'recipient': '<RECIPIENT_ADDRESS>',
-  'collection_id': 82092,
+  'collection_id': 1234,
   'token_id1': 5,
   'token_id2': 6,
   'initial_supply': 44,
@@ -50,6 +50,10 @@ variables = {
 
 platform_token = "<PLATFORM_TOKEN>"
 
+# Production
+# response = requests.post('https://platform.enjin.io/graphql/',
+
+# Canary
 response = requests.post('https://platform.canary.enjin.io/graphql',
 	json={'query': query, 'variables': variables},
 	headers={'Content-Type': 'application/json', 'Authorization': platform_token}

@@ -2,7 +2,10 @@ import time
 import requests
 import json
 
-for i in range(1,201):
+first_id = 1
+last_id = 200
+
+for i in range(first_id, last_id + 1):
     query = '''
     query MyQuery($collectionId: BigInt!, $integer: BigInt) {
     GetToken(collectionId: $collectionId, tokenId: { integer: $integer }) {
@@ -11,33 +14,18 @@ for i in range(1,201):
         }
     }
     '''
-    #Production
-    """
-    variables = {
-    'recipient': '<RECIPIENT_ADDRESS>',
-    'collectionId': 4127,
-    'integer': i,
-    }
-
-    platform_token = "<PLATFORM_TOKEN>"
-
-    response = requests.post('https://platform.enjin.io/graphql/',
-        json={'query': query, 'variables': variables},
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-    )
-    print(response.json())
-    """
     
-    #-----------------------------------------------------------------------------------
-    # Canary 
-
     variables = {
-    'collectionId': 93095,
+    'collectionId': 1234,
     'integer': i,
     }
 
     platform_token = "<PLATFORM_TOKEN>"
 
+    # Production
+    # response = requests.post('https://platform.enjin.io/graphql/',
+
+    # Canary
     response = requests.post('https://platform.canary.enjin.io/graphql',
         json={'query': query, 'variables': variables},
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}

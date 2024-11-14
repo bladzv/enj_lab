@@ -1,5 +1,6 @@
 import requests
 
+# Querying the complete token info
 """
 query = '''
     query GetToken {
@@ -67,7 +68,7 @@ query = '''
 '''
 """
 
-
+# Querying the managed wallets
 query = '''
 query MyQuery {
   GetWallets(externalIds: ["player1", "player2"]) {
@@ -82,11 +83,12 @@ query MyQuery {
 }
 '''
 
+platform_token = "<PLATFORM_TOKEN>"
 
-#platform_token = "<PLATFORM_TOKEN_1"
-platform_token = "<PLATFORM_TOKEN_2>"
+# Production
+# response = requests.post('https://platform.enjin.io/graphql/',
 
-
+# Canary
 response = requests.post('https://platform.canary.enjin.io/graphql',
 	json={'query': query},
 	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
