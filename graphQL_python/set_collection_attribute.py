@@ -1,7 +1,5 @@
 import requests
 
-
-#Platform Canary
 query = '''
     mutation MyMutation {
     SetCollectionAttribute(
@@ -17,6 +15,10 @@ query = '''
 
 platform_token = "<PLATFORM_TOKEN>"
 
+# Production
+# response = requests.post('https://platform.enjin.io/graphql/',
+
+# Canary
 response = requests.post('https://platform.canary.enjin.io/graphql',
 	json={'query': query},
 	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
@@ -26,7 +28,7 @@ print(response.json())
 
 
 
-#Matrix Indexer
+#--------- Matrixchain Indexer ----------
 """
 query = '''
 query MyQuery

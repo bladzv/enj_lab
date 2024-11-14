@@ -1,6 +1,5 @@
 import requests
-#import json
-
+# import json
 
 query = '''
   query GetPendingEvents{
@@ -17,6 +16,10 @@ query = '''
 
 platform_token = "<PLATFORM_TOKEN>"
 
+# Production
+# response = requests.post('https://platform.enjin.io/graphql/',
+
+# Canary
 response = requests.post('https://platform.canary.enjin.io/graphql',
 	json={'query': query},
 	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
@@ -24,30 +27,6 @@ response = requests.post('https://platform.canary.enjin.io/graphql',
 
 print(response.json())
 
-"""
-
-query = '''
-  query GetPendingEvents{
-    GetPendingEvents{
-      edges{
-        node{
-          name
-          data
-        }
-      }
-    }
-  }
-'''
-
-platform_token = "<PLATFORM_TOKEN>"
-
-response = requests.post('https://platform.canary.enjin.io/graphql',
-	json={'query': query},
-	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-
-prettify_response = json.loads(set(response.json()))
-
-print(json.dumps(prettify_response, indent=4))
-
-"""
+# Still trying to prettify the output directly
+# prettify_response = json.loads(set(response.json()))
+# print(json.dumps(prettify_response, indent=4))

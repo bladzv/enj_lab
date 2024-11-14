@@ -18,11 +18,8 @@ query = '''
     }
 '''
 
-#platform_token = "<PLATFORM_TOKEN>"
-
 response = requests.post('https://blockchain-matrix-indexer.prod.enjops.com/graphql',
 	json={'query': query},
-	#headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     headers={'Content-Type': 'application/json'}
 )
 

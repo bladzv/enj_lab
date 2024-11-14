@@ -1,8 +1,6 @@
 import requests
 
-
-#Platform Canary
-
+# Enjin Platform Cloud
 query = '''
     query FetchingWalletTokens{
     GetWallet(account: "<TARGET_ADDRESS>"){
@@ -25,6 +23,10 @@ query = '''
 
 platform_token = "<PLATFORM_TOKEN>"
 
+# Production
+# response = requests.post('https://platform.enjin.io/graphql/',
+
+# Canary
 response = requests.post('https://platform.canary.enjin.io/graphql',
 	json={'query': query},
 	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
@@ -33,7 +35,7 @@ response = requests.post('https://platform.canary.enjin.io/graphql',
 print(response.json())
 
 
-#Matrix Indexer
+#--------- Matrixchain Indexer ----------
 """
 query = '''
 query MyQuery
