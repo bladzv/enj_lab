@@ -3,9 +3,9 @@
     "description": "AI-generated image of a cute lion wearing superhero costume.",
     "media": [
       {
-        "url": "ipfs://QmTrEiVxyUotW7AAEMBDYQF7ifMm6xkE4MQXQxLHRbiid4/hero-lion.png",
-        "type": "image/jpg"
+        "type": "image/jpg",
+        "url": "ipfs://QmSyK4koj5CzqWBCUckjXWVZKgVXy2HDeTViS8o48K6fc5/hero-lion.png"
       }
     ],
-    "fallback_image": "ipfs://QmTrEiVxyUotW7AAEMBDYQF7ifMm6xkE4MQXQxLHRbiid4/hero-lion.png"
+    "fallback_image": "ipfs://QmSyK4koj5CzqWBCUckjXWVZKgVXy2HDeTViS8o48K6fc5/hero-lion.png"
   }

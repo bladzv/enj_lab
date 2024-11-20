@@ -4,10 +4,10 @@
   "media": [
     {
       "type": "image/png",
-      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/mango.png"
+      "url": "ipfs://QmW6mt3qJWYzS1UyUysadEcceiCeXwvgGfAoABkqho77K6/mango.png"
     }
   ],
-  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/mango.png",
+  "fallback_image": "ipfs://QmW6mt3qJWYzS1UyUysadEcceiCeXwvgGfAoABkqho77K6/mango.png",
   "attributes": {
     "Sweetness": {
       "value": "80"
