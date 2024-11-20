@@ -4,10 +4,10 @@
   "media": [
     {
       "type": "image/png",
-      "url": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/broccoli.png"
+      "url": "ipfs://QmW6mt3qJWYzS1UyUysadEcceiCeXwvgGfAoABkqho77K6/broccoli.png"
     }
   ],
-  "fallback_image": "ipfs://QmYEHQm5UtGzAQn7Y71G3ejuKAYB7ZHK2BGHrL5pmQyesv/broccoli.png",
+  "fallback_image": "ipfs://QmW6mt3qJWYzS1UyUysadEcceiCeXwvgGfAoABkqho77K6/broccoli.png",
   "attributes": {
     "Sweetness": {
       "value": "15"
