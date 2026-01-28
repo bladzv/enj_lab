@@ -38,6 +38,10 @@ for i in ids:
     # Production
     response = requests.post('https://platform.enjin.io/graphql/',
         json={'query': query, 'variables': variables},
+        from platform_config import get_platform_config
+        config = get_platform_config()
+        endpoint = config['endpoint']
+        platform_token = config['token']
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
     #print(response.json())
