@@ -13,7 +13,11 @@ query = '''
 
 response = requests.post('https://blockchain-matrix-indexer.prod.enjops.com/graphql',
 	json={'query': query},
-	#headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+    from platform_config import get_platform_config
+    config = get_platform_config()
+    endpoint = config['endpoint']
+    platform_token = config['token']
+    #headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     headers={'Content-Type': 'application/json'}
 )
 

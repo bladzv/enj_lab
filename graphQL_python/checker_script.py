@@ -28,6 +28,10 @@ for i in range(first_id, last_id + 1):
     # Canary
     response = requests.post('https://platform.canary.enjin.io/graphql',
         json={'query': query, 'variables': variables},
+        from platform_config import get_platform_config
+        config = get_platform_config()
+        endpoint = config['endpoint']
+        platform_token = config['token']
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
     

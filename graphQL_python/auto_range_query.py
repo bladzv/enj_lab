@@ -1,4 +1,5 @@
 import requests
+from platform_config import get_platform_config
 
 first_id = 1
 last_id = 200
@@ -45,6 +46,9 @@ try:
     # Canary
     response = requests.post('https://platform.canary.enjin.io/graphql',
         json={'query': query},
+        config = get_platform_config()
+        endpoint = config['endpoint']
+        platform_token = config['token']
         headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
     print(response.json())

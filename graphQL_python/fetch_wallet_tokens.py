@@ -27,9 +27,14 @@ platform_token = "<PLATFORM_TOKEN>"
 # response = requests.post('https://platform.enjin.io/graphql/',
 
 # Canary
-response = requests.post('https://platform.canary.enjin.io/graphql',
-	json={'query': query},
-	headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+  from platform_config import get_platform_config
+  config = get_platform_config()
+  endpoint = config['endpoint']
+  platform_token = config['token']
+
+  response = requests.post(endpoint,
+  json={'query': query},
+  headers={'Content-Type': 'application/json', 'Authorization': platform_token}
 )
 
 print(response.json())
