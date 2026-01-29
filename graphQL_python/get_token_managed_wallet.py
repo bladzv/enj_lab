@@ -1,3 +1,39 @@
+"""Get token-managed wallet — retrieves managed wallet info by external IDs.
+
+Typical use: provide external wallet IDs to retrieve associated account addresses.
+"""
+
+import requests
+from platform_config import get_platform_config
+from logging_helper import log_error
+
+query = '''
+query MyQuery {
+  GetWallets(externalIds: ["player1", "player2"]) {
+    edges {
+      node {
+        account {
+          address
+        }
+      }
+    }
+  }
+}
+'''
+
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config['token']
+
+try:
+    response = requests.post(endpoint,
+        json={'query': query},
+        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+    )
+    print(response.json())
+except Exception as e:
+    log_error('get_token_managed_wallet failed', exc=e, context={'endpoint': endpoint})
+    raise
 import requests
 
 # Querying the complete token info
@@ -96,6 +132,9 @@ platform_token = "<PLATFORM_TOKEN>"
 
   response = requests.post(endpoint,
   json={'query': query},
+  """Get token-managed wallet — retrieves managed wallet info for a token.
+  """
+
   headers={'Content-Type': 'application/json', 'Authorization': platform_token}
 )
 

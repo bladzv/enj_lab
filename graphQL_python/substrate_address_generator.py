@@ -1,3 +1,6 @@
+"""Generate SS58 addresses from a mnemonic for various Substrate-based networks.
+"""
+
 from substrateinterface import Keypair
 from scalecodec.utils.ss58 import ss58_encode
 

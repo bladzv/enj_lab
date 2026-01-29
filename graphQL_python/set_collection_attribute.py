@@ -1,34 +1,36 @@
+"""Set collection attribute — update a collection's metadata attribute via GraphQL.
+"""
+
 import requests
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 query = '''
-    mutation MyMutation {
-    SetCollectionAttribute(
-        collectionId: "82684"
-        key: "media"
-        value: "[{\"url\":\"https://images.pexels.com/photos/159393/gamepad-video-game-controller-game-controller-controller-159393.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2\",\"type\":\"image/jpeg\"},{\"url\":\"https://images.pexels.com/photos/159393/gamepad-video-game-controller-game-controller-controller-159393.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2\"}]"
-    ) {
-        id
-        state
-    }
-    }
+  mutation MyMutation {
+  SetCollectionAttribute(
+    collectionId: "82684"
+    key: "media"
+    value: "[{\"url\":\"https://images.pexels.com/photos/159393/gamepad-video-game-controller-game-controller-controller-159393.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2\",\"type\":\"image/jpeg\"},{\"url\":\"https://images.pexels.com/photos/159393/gamepad-video-game-controller-game-controller-controller-159393.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2\"}]"
+  ) {
+    id
+    state
+  }
+  }
 '''
 
-platform_token = "<PLATFORM_TOKEN>"
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config['token']
 
-# Production
-# response = requests.post('https://platform.enjin.io/graphql/',
-
-# Canary
-response = requests.post('https://platform.canary.enjin.io/graphql',
-	json={'query': query},
-  from platform_config import get_platform_config
-  config = get_platform_config()
-  endpoint = config['endpoint']
-  platform_token = config['token']
-  headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-
-print(response.json())
+try:
+  response = requests.post(endpoint,
+    json={'query': query},
+    headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+  )
+  print(response.json())
+except Exception as e:
+  log_error('set_collection_attribute failed', exc=e, context={'endpoint': endpoint})
+  raise
 
 
 

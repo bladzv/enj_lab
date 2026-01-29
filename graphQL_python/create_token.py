@@ -1,4 +1,11 @@
+"""Create token helper — sends GraphQL mutation to create tokens on the platform.
+
+Example usage: run directly after exporting required env vars for network and token.
+"""
+
 import requests
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 query = '''
   mutation CreateToken
@@ -48,18 +55,17 @@ variables = {
   'cap': 'INFINITE'
 }
 
-platform_token = "<PLATFORM_TOKEN>"
 
-# Production
-# response = requests.post('https://platform.enjin.io/graphql/',
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config['token']
 
-# Canary
-response = requests.post('https://platform.canary.enjin.io/graphql',
-	json={'query': query, 'variables': variables},
-  from platform_config import get_platform_config
-  config = get_platform_config()
-  endpoint = config['endpoint']
-  platform_token = config['token']
-  headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-print(response.json())
+try:
+    response = requests.post(endpoint,
+        json={'query': query, 'variables': variables},
+        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+    )
+    print(response.json())
+except Exception as e:
+    log_error('create_token failed', exc=e, context={'endpoint': endpoint})
+    raise

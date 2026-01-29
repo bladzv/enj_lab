@@ -1,4 +1,4 @@
-# enj_lab
+# Personal Enjin Blockchain Lab
 
 This repository serves as my laboratory to test the API and create sample projects in Enjin Blockchain. It contains the following:
 
@@ -12,37 +12,66 @@ This project reads platform tokens and network selection from environment variab
 
 Important env vars:
 - `PLATFORM_NETWORK` - `canary` (default) or `mainnet`.
-- `PLATFORM_TOKEN_CANARY` - token for Canary/Test GraphQL endpoint.
-- `PLATFORM_TOKEN_MAINNET` - token for Mainnet GraphQL endpoint.
-- `PLATFORM_TOKEN` - fallback token if you only use one token for both.
+- `PLATFORM_TOKEN_CANARY` - token for Canary/Test GraphQL endpoint (required for `canary`).
+- `PLATFORM_TOKEN_MAINNET` - token for Mainnet GraphQL endpoint (required for `mainnet`).
 
-Priority: `PLATFORM_TOKEN_CANARY` / `PLATFORM_TOKEN_MAINNET` take precedence over `PLATFORM_TOKEN`.
+Priority: provide the network-specific token for the network you will use.
 
 ## Quick start
 
-1. Copy example env and fill tokens:
+This repo contains several independent components; each directory is separate and may require different steps.
+
+- enj_personal_game (demo CORS proxy + browser assets):
+
+	```bash
+	cd enj_personal_game
+	npm install
+	# Provide tokens via environment variables (see below)
+	npm start
+	# Server listens on http://localhost:3000 (or $PORT)
+	```
+
+- graphQL_python (standalone Python scripts):
+
+	```bash
+	# Install Python deps
+	python3 -m pip install -r graphQL_python/requirements.txt
+
+	# Provide tokens via env vars (example):
+	export PLATFORM_NETWORK=canary
+	export PLATFORM_TOKEN_CANARY="your_canary_token"
+
+	# Run a script
+	python3 graphQL_python/create_collection.py
+	```
+
+- nftio-collection (static metadata & media):
+
+	This directory contains on-disk JSON metadata and media for examples or static hosting (e.g., IPFS or any static file server). There is no single run step for this folder.
+
+Environment variable note:
+
+ - There is no committed `.env.example` in the repository; create a local `.env` or export variables in your shell as shown above. Do NOT commit real tokens.
+
+Helper scripts:
+
+ - `scripts/load_env.sh` — safely load `.env` into your current shell (must be sourced):
 
 ```bash
-cp .env.example .env
-# Edit .env and replace placeholders with your actual tokens (do not commit .env)
+# From repo root
+source scripts/load_env.sh
 ```
 
-2. Start the demo Node server (CORS proxy):
+ - `scripts/unload_env.sh` — unset variables previously loaded from `.env` (must be sourced):
 
 ```bash
-cd enj_personal_game
-npm install
-npm start
-# Server listens on http://localhost:3000 (or $PORT)
+source scripts/unload_env.sh
 ```
 
-3. Run a Python GraphQL script (choose network when prompted, or set PLATFORM_NETWORK):
+Security notes:
 
-```bash
-export $(grep -v '^#' .env | xargs)
-python3 graphQL_python/create_collection.py
-```
+ - Restrict `.env` permissions: `chmod 600 .env`.
+ - Do NOT put tokens into shell startup files (`~/.bashrc`, `~/.zshrc`) or commit them.
+ - Prefer secret managers for shared/production environments.
 
-Notes:
-- The repository includes `graphQL_python/platform_config.py` which centralizes endpoint and token resolution.
-- Follow security guidance in `ai-instructions.md`: never commit real tokens, and log errors to `logs.txt` with ISO 8601 timestamps.
+The repository includes `graphQL_python/platform_config.py` which centralizes endpoint and token resolution (canary vs mainnet).

@@ -1,4 +1,8 @@
 import requests
+"""Replace or fix null fallback images in collection metadata."""
+
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 query = '''
     query MyQuery {
@@ -9,16 +13,17 @@ query = '''
     }
 '''
 
-#platform_token = "<PLATFORM_TOKEN>"
+# Prefer an indexer endpoint if provided; otherwise fall back to platform endpoint
+config = get_platform_config()
+endpoint = config.get('indexer_endpoint') or config.get('endpoint') or 'https://blockchain-matrix-indexer.prod.enjops.com/graphql'
+platform_token = config.get('token')
+headers = {'Content-Type': 'application/json'}
+if platform_token:
+    headers['Authorization'] = platform_token
 
-response = requests.post('https://blockchain-matrix-indexer.prod.enjops.com/graphql',
-	json={'query': query},
-    from platform_config import get_platform_config
-    config = get_platform_config()
-    endpoint = config['endpoint']
-    platform_token = config['token']
-    #headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-    headers={'Content-Type': 'application/json'}
-)
-
-print(response.json())
+try:
+    response = requests.post(endpoint, json={'query': query}, headers=headers)
+    print(response.json())
+except Exception as e:
+    log_error('null_fallbackimage failed', exc=e, context={'endpoint': endpoint})
+    raise

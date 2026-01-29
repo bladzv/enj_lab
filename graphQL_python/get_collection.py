@@ -1,4 +1,8 @@
+"""Get collection details — fetches collection metadata via GraphQL."""
+
 import requests
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 query = '''
     query MyQuery {
@@ -11,19 +15,16 @@ query = '''
     }
 '''
 
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config.get('token')
+headers = {'Content-Type': 'application/json'}
+if platform_token:
+    headers['Authorization'] = platform_token
 
-platform_token = "<PLATFORM_TOKEN>"
-
-# Production
-# response = requests.post('https://platform.enjin.io/graphql/',
-
-# Canary
-response = requests.post('https://platform.canary.enjin.io/graphql',
-	json={'query': query},
-    from platform_config import get_platform_config
-    config = get_platform_config()
-    endpoint = config['endpoint']
-    platform_token = config['token']
-    headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-print(response.json())
+try:
+    response = requests.post(endpoint, json={'query': query}, headers=headers)
+    print(response.json())
+except Exception as e:
+    log_error('get_collection failed', exc=e, context={'endpoint': endpoint})
+    raise

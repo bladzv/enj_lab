@@ -1,3 +1,6 @@
+"""Logging helper: append structured ISO 8601 error entries to `logs.txt`.
+"""
+
 import os
 import traceback
 from datetime import datetime, timezone

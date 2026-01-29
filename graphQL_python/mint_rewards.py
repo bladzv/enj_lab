@@ -1,7 +1,16 @@
 # WORK IN PROGRESS
+"""Mint rewards helper — script to mint reward tokens via GraphQL mutations.
+"""
+
+import requests
 import os
 import platform
 import time
+from platform_config import get_platform_config
+from logging_helper import log_error
+
+# Load network/token config from environment (.env) via platform_config
+config = get_platform_config()
 
 print("\n---------- START OF THE SCRIPT ---------\n")
 

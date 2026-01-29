@@ -1,3 +1,6 @@
+"""Practice script: example of iterating ranges and querying the GraphQL API.
+"""
+
 import json
 
 data = """
