@@ -1,43 +1,44 @@
+"""Fetch wallet tokens — query tokens held by a specified wallet address.
+"""
+
 import requests
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 # Enjin Platform Cloud
 query = '''
-    query FetchingWalletTokens{
-    GetWallet(account: "<TARGET_ADDRESS>"){
-        tokenAccounts{
-        pageInfo{
-            hasNextPage #Returns whether there's a next page or not
-        }
-        edges{
-            node{
-            token{
-                tokenId
-            }
-            balance
-            }
-        }
-        }
+  query FetchingWalletTokens{
+  GetWallet(account: "<TARGET_ADDRESS>"){
+    tokenAccounts{
+    pageInfo{
+      hasNextPage #Returns whether there's a next page or not
+    }
+    edges{
+      node{
+      token{
+        tokenId
+      }
+      balance
+      }
     }
     }
+  }
+  }
 '''
 
-platform_token = "<PLATFORM_TOKEN>"
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config['token']
 
-# Production
-# response = requests.post('https://platform.enjin.io/graphql/',
-
-# Canary
-  from platform_config import get_platform_config
-  config = get_platform_config()
-  endpoint = config['endpoint']
-  platform_token = config['token']
-
+try:
   response = requests.post(endpoint,
-  json={'query': query},
-  headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-)
-
-print(response.json())
+    json={'query': query},
+    headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+  )
+  print(response.json())
+except Exception as e:
+  log_error('fetch_wallet_tokens failed', exc=e, context={'endpoint': endpoint})
+  raise
 
 
 #--------- Matrixchain Indexer ----------

@@ -1,9 +1,20 @@
 import time
+"""Checker script — run validation or status checks against Enjin GraphQL APIs."""
+
 import requests
 import json
+from platform_config import get_platform_config
+from logging_helper import log_error
 
 first_id = 1
 last_id = 200
+
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config.get('token')
+headers = {'Content-Type': 'application/json'}
+if platform_token:
+    headers['Authorization'] = platform_token
 
 for i in range(first_id, last_id + 1):
     query = '''
@@ -16,41 +27,28 @@ for i in range(first_id, last_id + 1):
     '''
     
     variables = {
-    'collectionId': 1234,
-    'integer': i,
+        'collectionId': 1234,
+        'integer': i,
     }
 
-    platform_token = "<PLATFORM_TOKEN>"
-
-    # Production
-    # response = requests.post('https://platform.enjin.io/graphql/',
-
-    # Canary
-    response = requests.post('https://platform.canary.enjin.io/graphql',
-        json={'query': query, 'variables': variables},
-        from platform_config import get_platform_config
-        config = get_platform_config()
-        endpoint = config['endpoint']
-        platform_token = config['token']
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-    )
-    
-    checker = response.json()
-
     try:
-        token_supply = checker['data']['GetToken']['supply']
-        print(f"Checking Token #{i} : Exists with {token_supply} supply")
+        response = requests.post(endpoint, json={'query': query, 'variables': variables}, headers=headers)
+        checker = response.json()
 
-    except:
         try:
-            #(IndexError, KeyError)
-            error_message = checker['errors'][0]['extensions']['validation']['tokenId'][0]
-            print(f"Checking Token #{i} : {error_message}")
-        
-        except:
-            error = checker['errors'][0]['message']
-            print(f"Checking Token #{i} : {error}")
+            token_supply = checker['data']['GetToken']['supply']
+            print(f"Checking Token #{i} : Exists with {token_supply} supply")
+        except Exception:
+            try:
+                error_message = checker['errors'][0]['extensions']['validation']['tokenId'][0]
+                print(f"Checking Token #{i} : {error_message}")
+            except Exception:
+                error = checker['errors'][0]['message']
+                print(f"Checking Token #{i} : {error}")
 
+    except Exception as e:
+        log_error('checker_script failed', exc=e, context={'endpoint': endpoint, 'tokenIndex': i})
+        raise
 
     time.sleep(3)
 

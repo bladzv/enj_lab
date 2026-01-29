@@ -1,3 +1,6 @@
+"""Create collection mutation helper — issues CreateCollection GraphQL mutation.
+"""
+
 import requests
 from platform_config import get_platform_config
 from logging_helper import log_error

@@ -1,5 +1,8 @@
+"""Auto-range GraphQL query helper — runs paginated queries over ranges."""
+
 import requests
 from platform_config import get_platform_config
+from logging_helper import log_error
 
 first_id = 1
 last_id = 200
@@ -38,22 +41,18 @@ signing_account = "<SIGNING_ADDRESS>"
 # Generate the mutation
 query = generate_batch_transfer_mutation(collection_id, account, signing_account, last_id)
 
-try:
-    platform_token = "<PLATFORM_TOKEN>"
-    # Production
-    # response = requests.post('https://platform.enjin.io/graphql/',
-    
-    # Canary
-    response = requests.post('https://platform.canary.enjin.io/graphql',
-        json={'query': query},
-        config = get_platform_config()
-        endpoint = config['endpoint']
-        platform_token = config['token']
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
-    )
-    print(response.json())
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config.get('token')
+headers = {'Content-Type': 'application/json'}
+if platform_token:
+    headers['Authorization'] = platform_token
 
-except:
+try:
+    response = requests.post(endpoint, json={'query': query}, headers=headers)
+    print(response.json())
+except Exception as e:
+    log_error('auto_range_query failed', exc=e, context={'endpoint': endpoint})
     print(query)
 
 print("----- SCRIPT EXECUTED SUCCESSFULLY -----")
