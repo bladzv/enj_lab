@@ -51,7 +51,7 @@ This repo contains several independent components; each directory is separate an
 
 Environment variable note:
 
- - There is no committed `.env.example` in the repository; create a local `.env` or export variables in your shell as shown above. Do NOT commit real tokens.
+ - A committed `.env.example` is included in this repository as a reference; copy it to `.env` and fill in the appropriate values or export variables in your shell as shown above. Do NOT commit real tokens.
 
 Helper scripts:
 
