@@ -15,7 +15,7 @@ config = get_platform_config()
 # Allow overriding the indexer endpoint via an env var; otherwise use platform endpoint
 endpoint = os.environ.get(
     'INDEXER_ENDPOINT',
-    config.get('endpoint', 'https://blockchain-matrix-indexer.prod.enjops.com/graphql')
+    config.get('endpoint')
 )
 
 query = '''

@@ -8,11 +8,11 @@ import os
 import sys
 
 def get_platform_config(interactive=True):
-        """Return a dict with keys: network, endpoint, token.
+    """Return a dict with keys: network, endpoint, token.
 
-        If interactive and PLATFORM_NETWORK is not set, prompt the user.
-        Exits with error if no token is found.
-        """
+    If interactive and PLATFORM_NETWORK is not set, prompt the user.
+    Exits with error if no token is found.
+    """
     network = os.environ.get('PLATFORM_NETWORK')
     if not network and interactive:
         try:
