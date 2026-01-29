@@ -5,7 +5,7 @@ Example usage: run directly after exporting required env vars for network and to
 
 import requests
 from platform_config import get_platform_config
-from logging_helper import log_error
+from logging_helper import log_error, pretty_print_response
 
 query = '''
   mutation CreateToken
@@ -62,10 +62,10 @@ platform_token = config['token']
 
 try:
     response = requests.post(endpoint,
-        json={'query': query, 'variables': variables},
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+      json={'query': query, 'variables': variables},
+      headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
-    print(response.json())
+    pretty_print_response(response)
 except Exception as e:
     log_error('create_token failed', exc=e, context={'endpoint': endpoint})
     raise

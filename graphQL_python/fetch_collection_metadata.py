@@ -2,7 +2,15 @@
 
 import requests
 from platform_config import get_platform_config
-from logging_helper import log_error
+from logging_helper import log_error, pretty_print_response
+
+# Prompt for network/token BEFORE other input
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config.get('token')
+headers = {'Content-Type': 'application/json'}
+if platform_token:
+  headers['Authorization'] = platform_token
 
 collection_id = input("Enter the collection ID: ")
 query = f'''
@@ -16,16 +24,11 @@ query = f'''
   }}
 '''
 
-config = get_platform_config()
-endpoint = config['endpoint']
-platform_token = config.get('token')
-headers = {'Content-Type': 'application/json'}
-if platform_token:
-    headers['Authorization'] = platform_token
+# (network config already resolved above)
 
 try:
     response = requests.post(endpoint, json={'query': query}, headers=headers)
-    print(response.json())
+    pretty_print_response(response)
 except Exception as e:
     log_error('get_collection failed', exc=e, context={'endpoint': endpoint})
     raise

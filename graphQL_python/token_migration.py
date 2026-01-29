@@ -9,6 +9,7 @@ can be determined from environment/config.
 import os
 import requests
 from platform_config import get_platform_config
+from logging_helper import pretty_print_response
 
 config = get_platform_config()
 
@@ -44,7 +45,7 @@ if token:
 try:
     response = requests.post(endpoint, json={'query': query}, headers=headers)
     try:
-        print(response.json())
+        pretty_print_response(response)
     except ValueError:
         print('Non-JSON response:', response.text)
 except Exception as e:

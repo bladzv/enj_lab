@@ -2,7 +2,7 @@ import requests
 """Replace or fix null fallback images in collection metadata."""
 
 from platform_config import get_platform_config
-from logging_helper import log_error
+from logging_helper import log_error, pretty_print_response
 
 query = '''
     query MyQuery {
@@ -24,7 +24,7 @@ if platform_token:
 
 try:
     response = requests.post(endpoint, json={'query': query}, headers=headers)
-    print(response.json())
+    pretty_print_response(response)
 except Exception as e:
     log_error('null_fallbackimage failed', exc=e, context={'endpoint': endpoint})
     raise
