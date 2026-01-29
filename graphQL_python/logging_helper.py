@@ -42,3 +42,39 @@ def log_error(message, exc=None, context=None):
     except Exception:
         # Best-effort: do not raise from logger
         pass
+
+
+def pretty_print_response(resp):
+    """Convenience helper: pretty-print a requests.Response or JSON-like object.
+
+    Tries to decode JSON and prints a formatted representation. If decoding
+    fails, prints raw text. Returns the printed object for convenience.
+    """
+    import json
+
+    obj = None
+    # Accept either requests.Response or a raw dict/list
+    try:
+        # If resp has .json(), prefer that
+        if hasattr(resp, 'json') and callable(resp.json):
+            obj = resp.json()
+        else:
+            obj = resp
+    except Exception:
+        # Fall back to text if JSON decoding fails
+        try:
+            text = resp.text if hasattr(resp, 'text') else str(resp)
+            print(text)
+            return text
+        except Exception:
+            print(repr(resp))
+            return resp
+
+    try:
+        pretty = json.dumps(obj, indent=2, ensure_ascii=False)
+        print(pretty)
+        return obj
+    except Exception:
+        # If serialization fails, fall back to repr
+        print(repr(obj))
+        return obj

@@ -13,11 +13,23 @@ def get_platform_config(interactive=True):
     If interactive and PLATFORM_NETWORK is not set, prompt the user.
     Exits with error if no token is found.
     """
+    # Backwards-compatible: if env var exists, use it; otherwise ask the user.
     network = os.environ.get('PLATFORM_NETWORK')
     if not network and interactive:
         try:
-            network = input('Select network (canary/mainnet) [canary]: ').strip() or 'canary'
+            prompt = (
+                "Select network:\n"
+                "  1) Mainnet\n"
+                "  2) Canary (default)\n"
+                "Enter 1 or 2 [2]: "
+            )
+            choice = input(prompt).strip() or '2'
         except EOFError:
+            choice = '2'
+
+        if choice == '1':
+            network = 'mainnet'
+        else:
             network = 'canary'
 
     network = (network or 'canary').lower()

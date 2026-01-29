@@ -3,9 +3,16 @@
 Typical use: provide external wallet IDs to retrieve associated account addresses.
 """
 
+
 import requests
 from platform_config import get_platform_config
 from logging_helper import log_error
+from logging_helper import pretty_print_response
+
+# Prompt for network/token BEFORE other input
+config = get_platform_config()
+endpoint = config['endpoint']
+platform_token = config['token']
 
 external_ids = input("Enter external IDs (comma-separated): ").split(",")
 external_ids = [eid.strip() for eid in external_ids if eid.strip()]
@@ -25,17 +32,13 @@ query MyQuery {{
 }}
 '''
 
-config = get_platform_config()
-endpoint = config['endpoint']
-platform_token = config['token']
-
 try:
     response = requests.post(
-        endpoint,
-        json={'query': query},
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+      endpoint,
+      json={'query': query},
+      headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
-    print(response.json())
+    pretty_print_response(response)
 except Exception as e:
     log_error('get_token_managed_wallet failed', exc=e, context={'endpoint': endpoint})
     raise

@@ -8,14 +8,15 @@ This repository serves as my laboratory to test the API and create sample projec
 
 ## Environment variables
 
-This project reads platform tokens and network selection from environment variables. For local development, copy `.env.example` to `.env` and fill in the appropriate values. Do NOT commit `.env` to source control.
+This project reads platform tokens from environment variables. For local development, copy `.env.example` to `.env` and fill in the appropriate values. Do NOT commit `.env` to source control.
+
+Scripts will prompt you at runtime to choose which network to use (Mainnet or Canary). Provide the corresponding token in your environment before running a script.
 
 Important env vars:
-- `PLATFORM_NETWORK` - `canary` (default) or `mainnet`.
-- `PLATFORM_TOKEN_CANARY` - token for Canary/Test GraphQL endpoint (required for `canary`).
-- `PLATFORM_TOKEN_MAINNET` - token for Mainnet GraphQL endpoint (required for `mainnet`).
+- `PLATFORM_TOKEN_CANARY` - token for Canary/Test GraphQL endpoint (required when you select Canary).
+- `PLATFORM_TOKEN_MAINNET` - token for Mainnet GraphQL endpoint (required when you select Mainnet).
 
-Priority: provide the network-specific token for the network you will use.
+Priority: export the network-specific token for the network you will choose when prompted.
 
 ## Quick start
 
@@ -31,17 +32,17 @@ This repo contains several independent components; each directory is separate an
 	# Server listens on http://localhost:3000 (or $PORT)
 	```
 
+
 - graphQL_python (standalone Python scripts):
 
 	```bash
 	# Install Python deps
 	python3 -m pip install -r graphQL_python/requirements.txt
 
-	# Provide tokens via env vars (example):
-	export PLATFORM_NETWORK=canary
+	# Provide the token for the network you'll choose when prompted by the script.
 	export PLATFORM_TOKEN_CANARY="your_canary_token"
 
-	# Run a script
+	# Run a script (the script will ask which network to use)
 	python3 graphQL_python/create_collection.py
 	```
 
@@ -51,7 +52,7 @@ This repo contains several independent components; each directory is separate an
 
 Environment variable note:
 
- - A committed `.env.example` is included in this repository as a reference; copy it to `.env` and fill in the appropriate values or export variables in your shell as shown above. Do NOT commit real tokens.
+ - A committed `.env.example` is included in this repository as a reference; copy it to `.env` and fill in the appropriate token values. Scripts will prompt for Mainnet/Canary at runtime. Do NOT commit real tokens.
 
 Helper scripts:
 

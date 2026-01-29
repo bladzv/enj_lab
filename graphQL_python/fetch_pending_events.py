@@ -3,7 +3,7 @@
 
 import requests
 from platform_config import get_platform_config
-from logging_helper import log_error
+from logging_helper import log_error, pretty_print_response
 
 query = '''
   query GetPendingEvents{
@@ -24,10 +24,10 @@ platform_token = config['token']
 
 try:
     response = requests.post(endpoint,
-        json={'query': query},
-        headers={'Content-Type': 'application/json', 'Authorization': platform_token}
+      json={'query': query},
+      headers={'Content-Type': 'application/json', 'Authorization': platform_token}
     )
-    print(response.json())
+    pretty_print_response(response)
 except Exception as e:
     log_error('get_pending_events failed', exc=e, context={'endpoint': endpoint})
     raise

@@ -44,6 +44,9 @@ for i in ids:
     try:
         response = requests.post(endpoint, json={'query': query, 'variables': variables}, headers=headers)
         checker = response.json()
+        # Optionally print full response for debugging
+        # from logging_helper import pretty_print_response
+        # pretty_print_response(response)
 
         try:
             txnID = checker['data']['Infuse']['id']
