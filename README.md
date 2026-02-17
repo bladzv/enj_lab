@@ -16,9 +16,6 @@
 - [Common commands](#common-commands)
 - [Environment & security](#environment--security)
 - [Project layout](#project-layout)
-- [Development & tests](#development--tests)
-- [Contributing](#contributing)
-- [License](#license)
 
 ---
 
@@ -144,24 +141,3 @@ Security recommendations
 - `scripts/` — small helpers to load/unload `.env`
 - `.env.example` — example env file (copy to `.env` to run locally)
 - `LICENSE`, `README.md` — repo metadata
-
----
-
-## Development & tests
-
-- Use the provided virtualenv instructions above and install `graphQL_python/requirements.txt`.
-- Add unit tests when modifying parsing or key-handling logic (e.g., `parse_dotenv`, public-key parsing).
-
----
-
-## Contributing
-
-- Use descriptive branch names (`feature/<name>`, `fix/<name>`).
-- Keep changes small and localized to the relevant component.
-- Update `.env.example` when adding new environment variables used by scripts.
-
----
-
-## License
-
-MIT — see the `LICENSE` file for details.
