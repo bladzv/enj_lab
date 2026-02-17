@@ -10,7 +10,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from scalecodec.utils.ss58 import ss58_encode
+try:
+    from scalecodec.utils.ss58 import ss58_encode
+except ImportError:
+    raise SystemExit(
+        "Missing dependency: `scalecodec`. Install with `pip install scalecodec` "
+        "or `pip install -r graphQL_python/requirements.txt`."
+    )
 
 
 def generate_ss58_address_from_public_key(pubkey_hex: str, ss58_prefix: int) -> str:

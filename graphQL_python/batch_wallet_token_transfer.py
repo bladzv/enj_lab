@@ -12,8 +12,19 @@ headers = {'Content-Type': 'application/json'}
 if platform_token:
   headers['Authorization'] = platform_token
 
-first_id = int(input("Enter the first token ID: "))
-last_id = int(input("Enter the last token ID: "))
+def prompt_int(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        try:
+            return int(v)
+        except ValueError:
+            print("Please enter a valid integer.")
+
+first_id = prompt_int("Enter the first token ID")
+last_id = prompt_int("Enter the last token ID")
+if first_id > last_id:
+    print("First token ID is greater than last token ID — swapping values.")
+    first_id, last_id = last_id, first_id
 
 # Function to generate a single string of recipients in JSON format
 def generate_batch_transfer_mutation(collection_id, account, signing_account, token_count):
@@ -42,9 +53,16 @@ def generate_batch_transfer_mutation(collection_id, account, signing_account, to
     return mutation
 
 # Parameters
-collection_id = input("Enter the collection ID: ")
-account = input("Enter the recipient address: ")
-signing_account = input("Enter the signing address: ")
+def prompt_nonempty(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        if v:
+            return v
+        print("Input cannot be empty.")
+
+collection_id = prompt_nonempty("Enter the collection ID")
+account = prompt_nonempty("Enter the recipient address")
+signing_account = prompt_nonempty("Enter the signing address")
 
 # Generate the mutation
 query = generate_batch_transfer_mutation(collection_id, account, signing_account, last_id)
@@ -59,4 +77,5 @@ except Exception as e:
     log_error('auto_range_query failed', exc=e, context={'endpoint': endpoint})
     print(query)
 
+print("----- SCRIPT EXECUTED SUCCESSFULLY -----")
 print("----- SCRIPT EXECUTED SUCCESSFULLY -----")

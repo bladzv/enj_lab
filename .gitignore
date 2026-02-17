@@ -45,8 +45,5 @@ build/
 .ipynb_checkpoints/
 
 # Repository-specific instruction files to ignore
-coding_instructions.md
-ai-instructions.md
-.github/copilot-instructions.md
 .github/actions.md
-pr_description.md
+.github/pr_description.md

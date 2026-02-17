@@ -11,7 +11,15 @@ endpoint = config['endpoint']
 platform_token = config.get('token')
 
 # Enjin Platform Cloud
-target_address = input("Enter the target wallet address: ")
+
+def prompt_nonempty(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        if v:
+            return v
+        print("Input cannot be empty.")
+
+target_address = prompt_nonempty("Enter the target wallet address")
 query = f'''
   query FetchingWalletTokens{{
   GetWallet(account: "{target_address}"){{

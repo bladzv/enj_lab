@@ -46,13 +46,36 @@ query = '''
   }
 '''
 
+def prompt_nonempty(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        if v:
+            return v
+        print("Input cannot be empty.")
+
+
+def prompt_int(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        try:
+            return int(v)
+        except ValueError:
+            print("Please enter a valid integer.")
+
+recipient = prompt_nonempty('Recipient address')
+collection_id = prompt_int('Collection ID')
+token_id1 = prompt_int('Token ID 1')
+token_id2 = prompt_int('Token ID 2')
+initial_supply = prompt_int('Initial supply')
+cap = input('Cap (default INFINITE): ').strip() or 'INFINITE'
+
 variables = {
-  'recipient': '<RECIPIENT_ADDRESS>',
-  'collection_id': 1234,
-  'token_id1': 5,
-  'token_id2': 6,
-  'initial_supply': 44,
-  'cap': 'INFINITE'
+  'recipient': recipient,
+  'collection_id': collection_id,
+  'token_id1': token_id1,
+  'token_id2': token_id2,
+  'initial_supply': initial_supply,
+  'cap': cap
 }
 
 

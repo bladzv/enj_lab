@@ -16,7 +16,11 @@ query = '''
   }
 '''
 
-variables = {'forceSingleMint': False}
+def prompt_yes_no(prompt_text, default='n'):
+    v = input(f"{prompt_text} (y/N): ").strip().lower() or default
+    return v in ('y', 'yes')
+
+variables = {'forceSingleMint': prompt_yes_no('Force single mint?')}
 
 config = get_platform_config()
 platform_token = config['token']

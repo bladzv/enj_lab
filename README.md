@@ -1,78 +1,167 @@
-# Personal Enjin Blockchain Lab
+<h1 align="center">Personal Enjin Blockchain Lab</h1>
 
-This repository serves as my laboratory to test the API and create sample projects in Enjin Blockchain. It contains the following:
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+  <a href="https://www.python.org/" style="margin-left:8px"><img src="https://img.shields.io/badge/python-3.9%2B-brightgreen.svg" alt="Python"></a>
+</p>
 
-1. enj_personal_game - simple browser game integrated to Enjin Blockchain [work in progress]
-2. graphQL_python - scripts written in Python programming language for sending GraphQL queries to Enjin Platform Cloud APIs.
-3. nftio-collection - directory containing media and JSON files for hosting metadata dynamically. In this case, hosted via IPFS node.
+<p align="center">A curated collection of utilities and example metadata for working with the Enjin Platform GraphQL APIs.</p>
 
-## Environment variables
+---
 
-This project reads platform tokens from environment variables. For local development, copy `.env.example` to `.env` and fill in the appropriate values. Do NOT commit `.env` to source control.
+## Table of contents
 
-Scripts will prompt you at runtime to choose which network to use (Mainnet or Canary). Provide the corresponding token in your environment before running a script.
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Common commands](#common-commands)
+- [Environment & security](#environment--security)
+- [Project layout](#project-layout)
+- [Development & tests](#development--tests)
+- [Contributing](#contributing)
+- [License](#license)
 
-Important env vars:
-- `PLATFORM_TOKEN_CANARY` - token for Canary/Test GraphQL endpoint (required when you select Canary).
-- `PLATFORM_TOKEN_MAINNET` - token for Mainnet GraphQL endpoint (required when you select Mainnet).
+---
 
-Priority: export the network-specific token for the network you will choose when prompted.
+## Features
+
+- Reusable, single-purpose Python scripts for interacting with the Enjin Platform GraphQL API (create tokens, fetch metadata, mint, migrate, etc.).
+- Safe local credential handling via `.env` and `scripts/load_env.sh` (scripts will not echo secrets).
+- Example metadata and media for IPFS/static hosting in `nftio-collection/`.
+- Utilities for Substrate SS58 address generation and public-key → SS58 conversion.
+
+---
 
 ## Quick start
 
-This repo contains several independent components; each directory is separate and may require different steps.
+Prerequisites
 
-- enj_personal_game (demo CORS proxy + browser assets):
+- Python 3.9+ (recommended)
+- Git
 
-	```bash
-	cd enj_personal_game
-	npm install
-	# Provide tokens via environment variables (see below)
-	npm start
-	# Server listens on http://localhost:3000 (or $PORT)
-	```
-
-
-- graphQL_python (standalone Python scripts):
-
-	```bash
-	# Install Python deps
-	python3 -m pip install -r graphQL_python/requirements.txt
-
-	# Provide the token for the network you'll choose when prompted by the script.
-	export PLATFORM_TOKEN_CANARY="your_canary_token"
-
-	# Run a script (the script will ask which network to use)
-	python3 graphQL_python/create_collection.py
-	```
-
-- nftio-collection (static metadata & media):
-
-	This directory contains on-disk JSON metadata and media for examples or static hosting (e.g., IPFS or any static file server). There is no single run step for this folder.
-
-Environment variable note:
-
- - A committed `.env.example` is included in this repository as a reference; copy it to `.env` and fill in the appropriate token values. Scripts will prompt for Mainnet/Canary at runtime. Do NOT commit real tokens.
-
-Helper scripts:
-
- - `scripts/load_env.sh` — safely load `.env` into your current shell (must be sourced):
+Setup
 
 ```bash
-# From repo root
-source scripts/load_env.sh
+git clone <repo-url>
+cd <repo-dir>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r graphQL_python/requirements.txt
 ```
 
- - `scripts/unload_env.sh` — unset variables previously loaded from `.env` (must be sourced):
+Configure local environment (do NOT commit secrets)
 
 ```bash
-source scripts/unload_env.sh
+cp .env.example .env
+# Edit .env and set PLATFORM_TOKEN_CANARY / PLATFORM_TOKEN_MAINNET and optionally SUBSTRATE_MNEMONIC
+source scripts/load_env.sh   # must be sourced
 ```
 
-Security notes:
+Run an example script
 
- - Restrict `.env` permissions: `chmod 600 .env`.
- - Do NOT put tokens into shell startup files (`~/.bashrc`, `~/.zshrc`) or commit them.
- - Prefer secret managers for shared/production environments.
+```bash
+python3 graphQL_python/fetch_collection_metadata.py
+```
 
-The repository includes `graphQL_python/platform_config.py` which centralizes endpoint and token resolution (canary vs mainnet).
+---
+
+### Virtualenv & sourcing notes
+
+- Create the virtual environment first (only once):
+
+```bash
+python3 -m venv .venv
+```
+
+- Activate the virtualenv for an interactive session (convenient):
+
+```bash
+source .venv/bin/activate
+pip install -r graphQL_python/requirements.txt
+```
+
+- Run without activating (useful for automation or one-off runs):
+
+```bash
+.venv/bin/python graphQL_python/fetch_collection_metadata.py
+```
+
+- Windows (PowerShell) activation:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+- `source scripts/load_env.sh` loads `.env` into your current shell. Run it from the repository root where `.env` is located, or call it with an absolute path so it reads the intended file. Do NOT run the loader as an executable (e.g., `./scripts/load_env.sh`) if you expect exported variables to persist in your session.
+
+
+## Common commands
+
+- Generate SS58 addresses (from `SUBSTRATE_MNEMONIC`):
+
+```bash
+python3 graphQL_python/generate_substrate_address.py
+```
+
+- Convert a list of hex public keys to SS58 addresses:
+
+```bash
+python3 graphQL_python/pubkey_to_enjin_address.py -i graphQL_python/data/pubkeys.txt
+```
+
+- Create a single token (interactive):
+
+```bash
+python3 graphQL_python/create_single_token.py
+```
+
+Refer to `graphQL_python/` for other utilities such as batch creation, token infusion, transfers, and migration helpers.
+
+---
+
+## Environment & security
+
+Files that read secrets: `graphQL_python/*` and `scripts/load_env.sh`.
+
+Important variables (see `.env.example`):
+
+- `PLATFORM_TOKEN_CANARY` — Canary/test network API token
+- `PLATFORM_TOKEN_MAINNET` — Mainnet API token
+- `SUBSTRATE_MNEMONIC` — optional mnemonic for Substrate address tooling (DO NOT COMMIT)
+- `EXAMPLE_IMAGE_URL` — sample image URL used by some scripts
+
+Security recommendations
+
+- Never commit `.env`. Restrict permissions locally with `chmod 600 .env`.
+- Use a secrets manager for CI/production rather than storing tokens in plain text.
+- Scripts will report the *source* of credentials (env/.env/cli/prompt) but will not print the secret values.
+
+---
+
+## Project layout
+
+- `graphQL_python/` — main collection of Python scripts and helpers (`platform_config.py` centralizes token/endpoint selection)
+- `nftio-collection/` — static JSON metadata and media for hosting/packaging examples
+- `scripts/` — small helpers to load/unload `.env`
+- `.env.example` — example env file (copy to `.env` to run locally)
+- `LICENSE`, `README.md` — repo metadata
+
+---
+
+## Development & tests
+
+- Use the provided virtualenv instructions above and install `graphQL_python/requirements.txt`.
+- Add unit tests when modifying parsing or key-handling logic (e.g., `parse_dotenv`, public-key parsing).
+
+---
+
+## Contributing
+
+- Use descriptive branch names (`feature/<name>`, `fix/<name>`).
+- Keep changes small and localized to the relevant component.
+- Update `.env.example` when adding new environment variables used by scripts.
+
+---
+
+## License
+
+MIT — see the `LICENSE` file for details.

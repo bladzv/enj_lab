@@ -12,7 +12,15 @@ headers = {'Content-Type': 'application/json'}
 if platform_token:
   headers['Authorization'] = platform_token
 
-collection_id = input("Enter the collection ID: ")
+def prompt_int(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        try:
+            return int(v)
+        except ValueError:
+            print("Please enter a valid integer.")
+
+collection_id = prompt_int("Enter the collection ID")
 query = f'''
   query MyQuery {{
     GetCollection(collectionId: "{collection_id}") {{
@@ -22,7 +30,7 @@ query = f'''
       frozen
     }}
   }}
-'''
+''' 
 
 # (network config already resolved above)
 
