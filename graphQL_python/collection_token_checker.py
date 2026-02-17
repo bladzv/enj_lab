@@ -6,8 +6,20 @@ import json
 from platform_config import get_platform_config
 from logging_helper import log_error
 
-first_id = 1
-last_id = 200
+def prompt_int(prompt_text):
+    while True:
+        val = input(f"{prompt_text}: ").strip()
+        try:
+            return int(val)
+        except ValueError:
+            print("Please enter a valid integer.")
+
+
+first_id = prompt_int("Enter the first token ID")
+last_id = prompt_int("Enter the last token ID")
+if first_id > last_id:
+    print("First token ID is greater than last token ID — swapping values.")
+    first_id, last_id = last_id, first_id
 
 config = get_platform_config()
 endpoint = config['endpoint']
@@ -26,8 +38,9 @@ for i in range(first_id, last_id + 1):
     }
     '''
     
+    collection_id = int(input("Enter the collection ID: "))
     variables = {
-        'collectionId': 1234,
+        'collectionId': collection_id,
         'integer': i,
     }
 

@@ -19,9 +19,18 @@ endpoint = os.environ.get(
     config.get('endpoint')
 )
 
+def prompt_nonempty(prompt_text):
+    while True:
+        v = input(f"{prompt_text}: ").strip()
+        if v:
+            return v
+        print("Input cannot be empty.")
+
+account = prompt_nonempty('Enter account fragment to filter (case-insensitive)')
+
 query = '''
-    query MyQuery {
-    claimRequests(orderBy: createdAt_DESC, limit: 100, offset: 0, where: {account_containsInsensitive: "<ETHEREUM_ADDRESS>"}) {
+    query MyQuery($account: String!) {
+    claimRequests(orderBy: createdAt_DESC, limit: 100, offset: 0, where: {account_containsInsensitive: $account}) {
         amountBurned
         id
         isClaimed
@@ -37,13 +46,15 @@ query = '''
     }
 '''
 
+variables = {'account': account}
+
 headers = {'Content-Type': 'application/json'}
 token = config.get('token')
 if token:
     headers['Authorization'] = token
 
 try:
-    response = requests.post(endpoint, json={'query': query}, headers=headers)
+    response = requests.post(endpoint, json={'query': query, 'variables': variables}, headers=headers)
     try:
         pretty_print_response(response)
     except ValueError:

@@ -14,8 +14,14 @@ config = get_platform_config()
 endpoint = config['endpoint']
 platform_token = config['token']
 
-external_ids = input("Enter external IDs (comma-separated): ").split(",")
-external_ids = [eid.strip() for eid in external_ids if eid.strip()]
+def prompt_csv(prompt_text):
+    while True:
+        s = input(f"{prompt_text}: ").strip()
+        if s:
+            return [p.strip() for p in s.split(',') if p.strip()]
+        print("Input cannot be empty.")
+
+external_ids = prompt_csv("Enter external IDs (comma-separated)")
 external_ids_str = ', '.join(f'\"{eid}\"' for eid in external_ids)
 
 query = f'''
